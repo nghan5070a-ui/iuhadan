@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Handlee&display=swap');
+
+:root {
+    --color-pink-light: #ffe4e1; /* Misty Rose */
+    --color-pink-soft: #ffc0cb; /* Pink */
+    --color-purple-light: #e6e6fa; /* Lavender */
+    --color-blue-sky: #add8e6; /* Light Blue */
+    --color-heart: #ff69b4; /* Hot Pink */
+    --color-text-dark: #333;
+    --font-handlee: 'Handlee', cursive;
+    --font-pacifico: 'Pacifico', cursive;
+}
+
+body {
+    font-family: var(--font-handlee);
+    background: linear-gradient(135deg, var(--color-pink-light) 0%, var(--color-purple-light) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Ẩn thanh cuộn khi có hiệu ứng bay */
+    color: var(--color-text-dark);
+}
+
+/* Hiệu ứng nền - trái tim bay */
+.background-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Cho phép click xuyên qua */
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* Hiệu ứng lấp lánh (Sparkle) */
+.sparkle-text {
+    position: relative;
+    display: inline-block; /* Giúp pseudo-elements định vị đúng */
+    color: var(--color-heart);
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--color-pink-soft);
+}
+.sparkle-text::before,
+.sparkle-text::after {
+    content: '✨';
+    position: absolute;
+    animation: sparkle 1.5s infinite alternate;
+}
+.sparkle-text::before {
+    top: -10px;
+    left: -10px;
+}
+.sparkle-text::after {
+    bottom: -10px;
+    right: -10px;
+    animation-delay: 0.7s;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
+
+
+.love-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px var(--color-pink-soft);
+    text-align: center;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    z-index: 1;
+}
+
+.main-title {
+    font-family: var(--font-pacifico);
+    color: var(--color-heart);
+    font-size: 2.5em;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.cute-message-box {
+    background-color: var(--color-blue-sky);
+    border-radius: 15px;
+    padding: 15px 25px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px dashed var(--color-pink-soft);
+}
+
+.cute-message-box p {
+    font-size: 1.1em;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+/* Chữ chạy (Marquee) */
+.cute-marquee-wrapper {
+    background: linear-gradient(90deg, var(--color-pink-soft), var(--color-blue-sky), var(--color-pink-soft));
+    padding: 10px 0;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Đảm bảo chữ chạy trong khung */
+}
+
+.love-marquee {
+    font-family: var(--font-pacifico);
+    font-size: 1.8em;
+    color: white;
+    text-shadow: 1px 1px 3px var(--color-text-dark);
+    white-space: nowrap; /* Đảm bảo chữ không xuống dòng */
+    display: inline-block;
+    padding: 0 100%; /* Giúp chữ chạy từ ngoài vào */
+}
+
+/* Nút trái tim */
+.heart-button {
+    background-color: var(--color-heart);
+    color: white;
+    font-family: var(--font-handlee);
+    font-size: 1.3em;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    position: relative;
+    overflow: hidden; /* Để hiệu ứng trái tim bay từ nút */
+}
+
+.heart-button:hover {
+    transform: scale(1.05);
+    background-color: #ff479a; /* Darker pink on hover */
+}
+
+.heart-button:active {
+    transform: scale(0.98);
+}
+
+/* Tin nhắn bí mật */
+.secret-message {
+    background-color: var(--color-pink-soft);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    display: none; /* Ban đầu ẩn đi */
+    font-family: var(--font-pacifico);
+    color: white;
+    text-shadow: 1px 1px 2px var(--color-text-dark);
+}
+
+.secret-message p {
+    font-size: 1.3em;
+    line-height: 1.6;
+}
+
+.signature-cute {
+    font-style: italic;
+    margin-top: 20px;
+    font-size: 1.1em;
+}
+
+/* Hiệu ứng trái tim bay */
+@keyframes heartBeat {
+    0% { transform: translateY(0) scale(0); opacity: 0; }
+    50% { transform: translateY(-50px) scale(1); opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+}
+
+.flying-heart {
+    position: absolute;
+    color: var(--color-heart);
+    font-size: 2em;
+    pointer-events: none;
+    animation: heartBeat 2s ease-out forwards;
+}
+
+/* Media Queries cho điện thoại */
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 1.8em;
+    }
+    .love-marquee {
+        font-size: 1.2em;
+    }
+    .cute-message-box p, .secret-message p {
+        font-size: 1em;
+    }
+    .heart-button {
+        font-size: 1.1em;
+        padding: 10px 15px;
+    }
+}
